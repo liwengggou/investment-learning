@@ -1,0 +1,86 @@
+| #  | Strategy                           | Category                     | Typical Structure (very simplified)                                      | Primary View / Purpose                  |
+| -- | ---------------------------------- | ---------------------------- | ------------------------------------------------------------------------ | --------------------------------------- |
+| 1  | Long call                          | Single-leg                   | Buy 1 call                                                               | Bullish, long volatility                |
+| 2  | Short call                         | Single-leg                   | Sell 1 call (uncovered)                                                  | Bearish/neutral, short volatility       |
+| 3  | Long put                           | Single-leg                   | Buy 1 put                                                                | Bearish, long volatility                |
+| 4  | Short put                          | Single-leg                   | Sell 1 put (uncovered)                                                   | Bullish/neutral, short volatility       |
+| 5  | Covered call                       | Stock + option               | Long stock + short call                                                  | Mildly bullish/neutral, income          |
+| 6  | Protective put                     | Stock + option               | Long stock + long put                                                    | Bullish with downside hedge             |
+| 7  | Married put                        | Stock + option               | Buy stock + buy put together                                             | Same as protective put                  |
+| 8  | Covered put                        | Stock + option               | Short stock + short put                                                  | Strongly bearish, very high risk        |
+| 9  | Bull call spread                   | Vertical calls               | Long lower-K call, short higher-K call                                   | Bullish, limited risk/reward            |
+| 10 | Bear call spread                   | Vertical calls               | Short lower-K call, long higher-K call                                   | Bearish/neutral, credit spread          |
+| 11 | Bull put spread                    | Vertical puts                | Short higher-K put, long lower-K put                                     | Bullish/neutral, credit spread          |
+| 12 | Bear put spread                    | Vertical puts                | Long higher-K put, short lower-K put                                     | Bearish, limited risk/reward            |
+| 13 | Debit vertical spread              | Vertical generic             | Any vertical where you pay net premium                                   | Directional, limited risk               |
+| 14 | Credit vertical spread             | Vertical generic             | Any vertical where you receive net premium                               | Neutral/directional, income focus       |
+| 15 | Call calendar spread               | Calendar                     | Long longer-dated call, short nearer-dated call                          | Neutral/mildly bullish, long vol        |
+| 16 | Put calendar spread                | Calendar                     | Long longer-dated put, short nearer-dated put                            | Neutral/mildly bearish, long vol        |
+| 17 | Diagonal call spread               | Diagonal                     | Call vertical with different expiries                                    | Directional + time/vol view             |
+| 18 | Diagonal put spread                | Diagonal                     | Put vertical with different expiries                                     | Directional + time/vol view             |
+| 19 | Long straddle                      | Straddle                     | Long ATM call + long ATM put (same K, expiry)                            | Long vol, big move either way           |
+| 20 | Short straddle                     | Straddle                     | Short ATM call + short ATM put                                           | Short vol, very high risk               |
+| 21 | Long strangle                      | Strangle                     | Long OTM call + long OTM put (different Ks)                              | Cheaper long vol, big move              |
+| 22 | Short strangle                     | Strangle                     | Short OTM call + short OTM put                                           | Short vol, income, tail risk            |
+| 23 | Long guts                          | Guts                         | Long ITM call + long ITM put                                             | Long vol, higher cost                   |
+| 24 | Short guts                         | Guts                         | Short ITM call + short ITM put                                           | Short vol, concentrated risk            |
+| 25 | Strip                              | Skewed straddle              | 1 call + 2 puts (same K, expiry)                                         | Long vol, more bearish                  |
+| 26 | Strap                              | Skewed straddle              | 2 calls + 1 put (same K, expiry)                                         | Long vol, more bullish                  |
+| 27 | Long call butterfly                | Butterfly                    | Buy 1 low-K call, sell 2 mid-K, buy 1 high-K call                        | Rangebound, limited risk                |
+| 28 | Short call butterfly               | Butterfly                    | Opposite of long call butterfly                                          | Bet on move away from center            |
+| 29 | Long put butterfly                 | Butterfly                    | Buy 1 low-K put, sell 2 mid-K, buy 1 high-K put                          | Rangebound, limited risk                |
+| 30 | Short put butterfly                | Butterfly                    | Opposite of long put butterfly                                           | Bet on move away from center            |
+| 31 | Broken-wing butterfly              | Butterfly                    | Butterfly with non-symmetric/“skipped” wing strike                       | Skewed range view, cheap tail shape     |
+| 32 | Long call condor                   | Condor                       | Buy low-K call, sell mid-low, sell mid-high, buy high-K                  | Rangebound, smoother than fly           |
+| 33 | Short call condor                  | Condor                       | Opposite of long call condor                                             | Bet on big move                         |
+| 34 | Long put condor                    | Condor                       | Buy low-K put, sell mid-low, sell mid-high, buy high-K                   | Rangebound via puts                     |
+| 35 | Short put condor                   | Condor                       | Opposite of long put condor                                              | Bet on big move                         |
+| 36 | Iron butterfly (short)             | Iron butterfly               | Short ATM straddle + long OTM call & put wings                           | Neutral, short vol, income              |
+| 37 | Reverse iron butterfly             | Iron butterfly               | Long call spread + long put spread (wings long)                          | Long vol, limited risk                  |
+| 38 | Iron condor (short)                | Iron condor                  | Short OTM call spread + short OTM put spread                             | Neutral, short vol, income              |
+| 39 | Reverse iron condor                | Iron condor                  | Long OTM call spread + long OTM put spread                               | Long vol, limited risk                  |
+| 40 | Ratio call spread                  | Ratio spread                 | Long 1 call, short >1 higher-K calls                                     | Mildly bullish, complex tail risk       |
+| 41 | Ratio put spread                   | Ratio spread                 | Long 1 put, short >1 lower-K puts                                        | Mildly bearish, complex tail risk       |
+| 42 | Call backspread                    | Backspread                   | Short 1 lower-K call, long ≥2 higher-K calls                             | Very bullish, long tail vol             |
+| 43 | Put backspread                     | Backspread                   | Short 1 higher-K put, long ≥2 lower-K puts                               | Very bearish, long tail vol             |
+| 44 | Ratio write                        | Ratio write                  | Stock + short more options than stock hedges (e.g. extra covered calls)  | Income with leveraged risk              |
+| 45 | Synthetic long stock               | Synthetic                    | Long call + short put (same K, expiry)                                   | Replicate long stock                    |
+| 46 | Synthetic short stock              | Synthetic                    | Short call + long put                                                    | Replicate short stock                   |
+| 47 | Synthetic long call                | Synthetic                    | Long stock + long put                                                    | Call equivalent                         |
+| 48 | Synthetic short call               | Synthetic                    | Short stock + short put                                                  | Short call equivalent                   |
+| 49 | Synthetic long put                 | Synthetic                    | Short stock + long call                                                  | Put equivalent                          |
+| 50 | Synthetic short put                | Synthetic                    | Long stock + short call                                                  | Short put equivalent                    |
+| 51 | Conversion                         | Parity trade                 | Long stock + long put + short call (same K)                              | Lock in carry / parity mispricing       |
+| 52 | Reverse conversion                 | Parity trade                 | Short stock + short put + long call                                      | Opposite of conversion                  |
+| 53 | Box spread                         | Parity trade                 | Bull call spread + bear put spread (same strikes)                        | Synthetic loan / risk-free payoff shape |
+| 54 | Jelly roll                         | Parity trade                 | Synthetic forward long at one expiry vs short at another                 | Trade carry across maturities           |
+| 55 | Collar                             | Collar                       | Long stock + long put + short call                                       | Downside hedge, capped upside           |
+| 56 | Zero-cost collar                   | Collar                       | Collar structured so put ≈ call premium                                  | Low-cost hedge with capped upside       |
+| 57 | Risk reversal                      | Risk reversal                | Long OTM call + short OTM put (or reverse)                               | Express skewed bullish/bearish view     |
+| 58 | Seagull                            | Seagull                      | Risk reversal + extra leg (e.g., sell further OTM call or buy extra put) | Fine-tune payoff / cost                 |
+| 59 | Covered call writing               | Income program               | Long stock + periodic short calls                                        | Yield enhancement over time             |
+| 60 | Cash-secured put sell              | Income program               | Short put + cash reserved to buy stock                                   | Income + willing buyer at lower price   |
+| 61 | Iron condor selling                | Income program               | Systematic short iron condors                                            | Neutral, short vol carry                |
+| 62 | Short straddle/strangle program    | Income program               | Repeated short straddles/strangles                                       | Aggressive income, large tail risk      |
+| 63 | Call ladder                        | Ladder                       | Long 1 call, short 1–2 higher-K calls                                    | Bullish with capped/complex upside      |
+| 64 | Put ladder                         | Ladder                       | Long 1 put, short 1–2 lower-K puts                                       | Bearish with capped/complex downside    |
+| 65 | Short ladder                       | Ladder                       | Opposite legs of corresponding ladder                                    | Take other side of ladder payoff        |
+| 66 | Call Christmas tree                | “Tree”                       | Buy 1 low-K call, sell 1 mid-K call, sell 1 higher-K call                | Skewed range/directional view           |
+| 67 | Put Christmas tree                 | “Tree”                       | Buy 1 high-K put, sell 1 mid-K put, sell 1 lower-K put                   | Skewed range/directional view           |
+| 68 | Vertical ratio ladder              | Ladder                       | Mix of vertical + ratio (e.g., long 1, short 2 at staggered strikes)     | Complex skewed directional play         |
+| 69 | Calendar straddle                  | Combo                        | Straddle replicated across different expiries                            | Long/short vol over time                |
+| 70 | Calendar strangle                  | Combo                        | Strangle replicated across different expiries                            | Long/short vol over time                |
+| 71 | Double diagonal                    | Combo                        | Call diagonal + put diagonal                                             | Complex view on level, time & vol       |
+| 72 | Long call condor (from verticals)  | Combo (condor via verticals) | Two call vertical spreads combined (net long body)                       | Range play built from verticals         |
+| 73 | Short call condor (from verticals) | Combo (condor via verticals) | Two call vertical spreads combined (net short body)                      | Bet on move outside range               |
+| 74 | Long put condor (from verticals)   | Combo (condor via verticals) | Two put vertical spreads combined (net long body)                        | Range play built from verticals         |
+| 75 | Short put condor (from verticals)  | Combo (condor via verticals) | Two put vertical spreads combined (net short body)                       | Bet on move outside range               |
+| 76 | Pair options / RV spread           | Multi-underlying             | Long options on asset A vs short options on asset B                      | Relative value between underlyings      |
+| 77 | Dispersion (index vs stocks)       | Multi-underlying             | Short index options, long single-stock options (or vice versa)           | Trade correlation & vol (dispersion)    |
+| 78 | Basket option strategies           | Multi-underlying             | Options on basket vs components/other baskets                            | Macro/sector relative value             |
+| 79 | Delta-hedging a long option        | Dynamic vol strategy         | Long option + dynamic stock hedge                                        | Trade gamma/vega, isolate volatility    |
+| 80 | Covered call overwrite program     | Dynamic income strategy      | Long stock + rolling short calls                                         | Ongoing yield enhancement               |
+| 81 | Rolling protective puts            | Dynamic hedging strategy     | Long stock + rolling long puts                                           | Long-term downside protection           |
+| 82 | Volatility carry trades            | Dynamic vol strategy         | Systematic short (or long) options/variance                              | Harvest or pay volatility risk premium  |
+| 83 | Jade Lizard                        | Combo                        | Short OTM put + short call spread                                        | Bullish/neutral with no upside risk     |
+
